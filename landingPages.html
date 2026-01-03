@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- cdn for tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- boostraps icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <!-- link css -->
+    <link rel="stylesheet" href="/website/src/assets/css/global.css" />
+
+    <!-- link cdn aos css -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- link cdn aos js -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <title>Nama Toko</title>
+  </head>
+  <body>
+    <!--  versi mobile dulu baru versi desktop -->
+    <header class="p-3 flex justify-between sticky top-0 bg-white z-10">
+      <h1 class="text-2xl">Logo Toko</h1>
+      <nav
+        class="absolute left-0 top-0 bg-black text-white w-full h-screen hidden"
+        id="menuBar"
+      >
+        <ul class="p-4">
+          <div class="flex justify-between items-center">
+            <h1 class="text-3xl">Nama Toko</h1>
+            <i
+              class="x bi-x text-3xl cursor-pointer"
+              onclick="closeNavBar()"
+            ></i>
+          </div>
+          <div class="mt-10 text-center flex flex-col space-y-6">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="/website/src/pages/jadwalDanHarga.html">Jadwal</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </div>
+        </ul>
+      </nav>
+
+      <div class="menu">
+        <i
+          class="bi bi-list text-3xl cursor-pointer"
+          onclick="handelClickMenu()"
+        ></i>
+      </div>
+    </header>
+
+    <!-- hero section -->
+
+    <section
+      class="heroSection mt-[-60px] pt-50 flex flex-col h-screen justify-center items-center bg-blue-500 text-white space-y-6 rounded-ee-[300px]"
+    >
+      <div class="images flex justify-center">
+        <img
+          data-aos="fade-down"
+          data-aos-duration="2000"
+          src="../website/src/assets/images/imageLoundry.png"
+          alt=""
+          class="w-80"
+        />
+      </div>
+      <div
+        class="flex flex-col items-start justify-center mt-5 w-[90%] m-auto"
+        data-aos="fade-right"
+        data-aos-duration="2000"
+      >
+        <h1 class="text-2xl font-bold">Selamat Datang di Loundy Kami</h1>
+        <p class="text-xs text-white font-semibold mb-8">
+          Laundry Bersih, Cepat, & Wangi – Antar Jemput Gratis
+        </p>
+        <a
+          href="#products"
+          class="text-blue-500 mt-2 bg-white font-semibold p-2.5 text-xs rounded-md hover:bg-blue-600 transition"
+          >Pesan Sekarang / Hubungi kami
+          <span>
+            <i class="arrow bi-arrow-right ml-2"></i>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-30 overflow-hidden">
+      <div class="text-center" data-aos="fade-down" data-aos-duration="2000">
+        <h1 class="text-2xl">Keunggulan Loundry Kami</h1>
+      </div>
+
+      <div class="flex justify-center items-center overflow-hidden">
+        <div class="wrapperChoise grid grid-cols-2 md:grid-cols-4 gap-5 mt-10">
+          <div
+            data-aos="fade-right"
+            data-aos-duration="1000"
+            class="w-42 h-40 bg-white rounded-xl text-center shadow-xl flex flex-col gap-2 justify-center items-center p-4"
+          >
+            <img
+              src="/website/src/assets/images/accept.png"
+              alt=""
+              class="w-7"
+            />
+            <p>Cuci bersih & higienis</p>
+          </div>
+          <div
+            data-aos="fade-left"
+            data-aos-duration="1000"
+            class="w-42 h-40 bg-white rounded-xl text-center shadow-xl flex flex-col gap-2 justify-center items-center p-4"
+          >
+            <img
+              src="/website/src/assets/images/fast-delivery.png"
+              alt=""
+              class="w-7"
+            />
+            <p>Antar Jemput Gratis</p>
+          </div>
+          <div
+            data-aos="fade-right"
+            data-aos-duration="1000"
+            class="w-42 h-40 bg-white rounded-xl text-center shadow-xl flex flex-col gap-2 justify-center items-center p-4"
+          >
+            <img
+              src="/website/src/assets/images/clock.png"
+              alt=""
+              class="w-7"
+            />
+            <p>Waktu Cepat</p>
+          </div>
+          <div
+            data-aos="fade-left"
+            data-aos-duration="1000"
+            class="w-42 h-40 bg-white rounded-xl text-center shadow-xl flex flex-col gap-2 justify-center items-center p-4"
+          >
+            <img
+              src="/website/src/assets/images/tropical-leaves.png"
+              alt=""
+              class="w-7"
+            />
+            <p>Deterjen ramah lingkungan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-30" data-aos="fade-down" data-aos-duration="2000">
+      <div class="titleLayananUnggulan">
+        <h1 class="text-center text-2xl">Layanan Unggulan kami</h1>
+      </div>
+
+      <!-- Layanan Unggulan -->
+      <div
+        class="cardLayananUnggulan p-2 overflow-scroll justify-center gap-5 mt-10 pb-2 no-scrollbar"
+      >
+        <div class="flex w-[1000px] gap-4 ml-4">
+          <div
+            class="w-80 h-100 bg-white rounded-xl text-center shadow-xl flex flex-col gap-2 justify-center items-center p-4 m-auto mt-10"
+          >
+            <img
+              src="/website/src/assets/images/iron.png"
+              alt=""
+              class="w-16"
+            />
+            <h2 class="font-bold text-lg mt-4">Layanan Setrika</h2>
+            <p class="text-xs mt-2">
+              Layanan setrika profesional untuk pakaian Anda, memberikan hasil
+              rapi dan bebas kerutan.
+            </p>
+          </div>
+          <div
+            class="w-80 h-100 bg-white rounded-xl text-center shadow-xl flex flex-col gap-2 justify-center items-center p-4 m-auto mt-10"
+          >
+            <img
+              src="/website/src/assets/images/dry-cleaning.png"
+              alt=""
+              class="w-16"
+            />
+            <h2 class="font-bold text-lg mt-4">Layanan Dry Cleaning</h2>
+            <p class="text-xs mt-2">
+              Layanan dry cleaning kami menggunakan metode lembut untuk
+              membersih pakaian tanpa merusak serat kain.
+            </p>
+          </div>
+          <div
+            class="w-80 h-100 bg-white rounded-xl text-center shadow-xl flex flex-col gap-2 justify-center items-center p-4 m-auto mt-10"
+          >
+            <img
+              src="/website/src/assets/images/iron.png"
+              alt=""
+              class="w-16"
+            />
+            <h2 class="font-bold text-lg mt-4">Layanan Setrika</h2>
+            <p class="text-xs mt-2">
+              Layanan setrika profesional untuk pakaian Anda, memberikan hasil
+              rapi dan bebas kerutan.
+            </p>
+          </div>
+          <div
+            class="w-80 h-100 bg-white rounded-xl text-center shadow-xl flex flex-col gap-2 justify-center items-center p-4 m-auto mt-10"
+          >
+            <img
+              src="/website/src/assets/images/iron.png"
+              alt=""
+              class="w-16"
+            />
+            <h2 class="font-bold text-lg mt-4">Layanan Setrika</h2>
+            <p class="text-xs mt-2">
+              Layanan setrika profesional untuk pakaian Anda, memberikan hasil
+              rapi dan bebas kerutan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- informasi jadwal dan harga -->
+
+    <section
+      class="mt-20 overflow-hidden"
+      data-aos="fade-up"
+      data-aos-duration="2000"
+    >
+      <div class="titleHargaDanJadwal overflow-hidden">
+        <h1 class="text-center text-2xl">Jadwal & Harga Loundry</h1>
+      </div>
+
+      <div class="jadwalWrapper mx-auto overflow-scroll no-scrollbar pl-10">
+        <div class="flex w-[700px] overflow-scroll">
+          <div
+            class="boxContentJadwal bg-white shadow-xl rounded-lg p-6 w-80 h-40 mt-10 mx-auto"
+          >
+            <h2 class="text-lg font-bold mb-4">Jadwal Operasional</h2>
+            <p class="text-sm">
+              Senin - Jumat: 08.00 - 20.00 <br />
+              Sabtu - Minggu: 09.00 - 18.00
+            </p>
+          </div>
+
+          <div
+            class="boxContentJadwal bg-white shadow-xl rounded-lg p-6 w-80 h-40 mt-10 mx-auto"
+          >
+            <h2 class="text-lg font-bold mb-4">Harga Layanan</h2>
+            <p class="text-sm">
+              Setrika: Rp 5.000/kg <br />
+              Dry Cleaning: Rp 15.000/kg
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- testimonu pelanggan -->
+
+    <section class="mt-30" data-aos="fade-right" data-aos-duration="2000">
+      <div class="titleTestimony">
+        <h1 class="text-center text-2xl">Testimoni Pelanggan</h1>
+      </div>
+
+      <div class="mt-10 overflow-scroll no-scrollbar">
+        <div class="flex gap-5 px-10 w-max mx-auto overflow-hidden">
+          <div
+            class="w-80 h-45 bg-white shadow-xl border border-gray-200 rounded-xl p-4"
+          >
+            <!-- image dan name -->
+            <div class="flex gap-2 items-center">
+              <img
+                src="/website/src/assets/images/imageLoundry.png"
+                alt=""
+                class="rounded-full w-10 h-10 border-2 border-stone-400"
+              />
+              <p>Testimoni 1</p>
+            </div>
+
+            <!-- pesan testimony -->
+            <div>
+              <p class="text-xs mt-4">
+                Loundry ini sangat membantu saya dalam menjaga pakaian tetap
+                bersih dan rapi. Pelayanan antar jemputnya juga sangat praktis!
+              </p>
+            </div>
+          </div>
+          <div
+            class="w-80 h-45 bg-white shadow-xl border border-gray-200 rounded-xl p-4"
+          >
+            <!-- image dan name -->
+            <div class="flex gap-2 items-center">
+              <img
+                src="/website/src/assets/images/imageLoundry.png"
+                alt=""
+                class="rounded-full w-10 h-10 border-2 border-stone-400"
+              />
+              <p>Testimoni 1</p>
+            </div>
+
+            <!-- pesan testimony -->
+            <div>
+              <p class="text-xs mt-4">
+                Loundry ini sangat membantu saya dalam menjaga pakaian tetap
+                bersih dan rapi. Pelayanan antar jemputnya juga sangat praktis!
+              </p>
+            </div>
+          </div>
+          <div
+            class="w-80 h-45 bg-white shadow-xl border border-gray-200 rounded-xl p-4"
+          >
+            <!-- image dan name -->
+            <div class="flex gap-2 items-center">
+              <img
+                src="/website/src/assets/images/imageLoundry.png"
+                alt=""
+                class="rounded-full w-10 h-10 border-2 border-stone-400"
+              />
+              <p>Testimoni 1</p>
+            </div>
+
+            <!-- pesan testimony -->
+            <div>
+              <p class="text-xs mt-4">
+                Loundry ini sangat membantu saya dalam menjaga pakaian tetap
+                bersih dan rapi. Pelayanan antar jemputnya juga sangat praktis!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="mt-20 overflow-hidden"
+      data-aos="fade-up"
+      data-aos-duration="2000"
+    >
+      <div class="wrapperFoo bg-blue-500 h-auto pb-10 w-full">
+        <div class="p-4 bg-blue-500 text-white rounded-t-lg">
+          <h1 class="text-2xl font-bold">Hubungi Kami</h1>
+        </div>
+
+        <div class="wrapperContact ml-10">
+          <p class="text-white text-sm mt-4">
+            Alamat: Jl. Contoh No.123, Kota Contoh <br />
+            Telepon: (021) 123-4567 <br />
+            Email: info@gmail.com
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- link js -->
+    <script src="/website/src/assets/js/handelCLickMenu.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>
